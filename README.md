@@ -6,7 +6,7 @@ XBuff is a new data format library for cross-platform data exchange. It is desig
 - Supports both text & binary modes.
 - Secure by design with per-field encryption.
 - Streaming-friendly for large-scale data processing.
-XBuff targets .NET Standard 2.0, making it usable across Windows, Linux, macOS, Android, iOS, and even Unity.
+XBuff targets .NET 8.0, making it usable across Windows, Linux, macOS, Android, iOS, and even Unity.
 
 5 Key Advantages:
 1. Compact & Fast → smaller payloads than JSON/XML, faster parsing.
