@@ -1,0 +1,58 @@
+{
+  "suite": "XBuff v2 Conformance Test Suite - Edge Cases & Malformed Payloads",
+  "version": "2.0",
+  "edge_cases": [
+    {
+      "name": "String with Escaped Quotes and Slashes",
+      "category": "edge_case",
+      "json": { "path": "C:\\Users\\Default\\file.txt", "quote": "She said: \"XBuff is fast!\"" },
+      "description": "Verifies correct UTF-8 raw byte storage and text mode quote escaping"
+    },
+    {
+      "name": "String with Control Characters",
+      "category": "edge_case",
+      "json": { "multiline": "Line 1\nLine 2\r\nLine 3\tTabbed" },
+      "description": "Control characters (newlines, carriage returns, tabs)"
+    },
+    {
+      "name": "Keys with Special and Unicode Characters",
+      "category": "edge_case",
+      "json": {
+        "user_id@v1": 100,
+        "kategori_produk": "elektronik",
+        "🔑": "secret_key_value"
+      },
+      "description": "Dictionary keys containing non-alphanumeric and emoji symbols"
+    }
+  ],
+  "malformed_cases": [
+    {
+      "name": "Invalid Magic Bytes",
+      "category": "malformed",
+      "hex": "46414B45020000",
+      "expected_error": "InvalidMagicException",
+      "description": "Stream starts with 'FAKE' instead of 'XBUF'"
+    },
+    {
+      "name": "Unsupported Protocol Version",
+      "category": "malformed",
+      "hex": "58425546090000",
+      "expected_error": "UnsupportedVersionException",
+      "description": "Stream indicates version 0x09 when only 0x02 is supported"
+    },
+    {
+      "name": "Dictionary Out of Bounds Key ID",
+      "category": "malformed",
+      "hex": "58425546020001046E616D65A105844A6F686E",
+      "expected_error": "KeyIndexOutOfBoundsException",
+      "description": "Map references Key ID 5 when dictionary only defines 1 key (ID 0)"
+    },
+    {
+      "name": "Truncated String Buffer",
+      "category": "malformed",
+      "hex": "584255460200008848656C6C",
+      "expected_error": "UnexpectedEndOfStreamException",
+      "description": "FixStr indicates 8 bytes but only 4 bytes follow before EOF"
+    }
+  ]
+}

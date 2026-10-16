@@ -1,0 +1,72 @@
+{
+  "suite": "XBuff v2 Conformance Test Suite - Structures",
+  "version": "2.0",
+  "test_cases": [
+    {
+      "name": "Empty Array",
+      "category": "structure",
+      "json": [],
+      "description": "Empty heterogeneous array (FixArray 0x90)"
+    },
+    {
+      "name": "Empty Map / Object",
+      "category": "structure",
+      "json": {},
+      "description": "Empty dictionary map (FixMap 0xA0, dict count 0)"
+    },
+    {
+      "name": "Simple Homogeneous Array",
+      "category": "structure",
+      "json": [1, 2, 3, 4, 5],
+      "description": "Array of FixInt numbers"
+    },
+    {
+      "name": "Heterogeneous Mixed Array",
+      "category": "structure",
+      "json": [10, "text", true, null, 3.14],
+      "description": "Array containing mixed primitive types"
+    },
+    {
+      "name": "Flat Key-Value Map",
+      "category": "structure",
+      "json": {
+        "id": 101,
+        "name": "Abraham",
+        "verified": true
+      },
+      "description": "Standard single object map with 3 fields"
+    },
+    {
+      "name": "Deeply Nested Object Hierarchy",
+      "category": "structure",
+      "json": {
+        "status": "success",
+        "data": {
+          "user": {
+            "id": "USR-9921",
+            "profile": {
+              "displayName": "A. Situmorang",
+              "contact": {
+                "email": "abraham@example.com",
+                "phone": "+62812345678"
+              }
+            }
+          }
+        }
+      },
+      "description": "Multiple levels of nested maps demonstrating dictionary key resolution"
+    },
+    {
+      "name": "Array of Nested Objects",
+      "category": "structure",
+      "json": {
+        "batchId": 42,
+        "items": [
+          { "sku": "A1", "qty": 10, "meta": { "tag": "sale" } },
+          { "sku": "B2", "qty": 5, "meta": { "tag": "promo" } }
+        ]
+      },
+      "description": "Object containing an array of mixed nested objects"
+    }
+  ]
+}

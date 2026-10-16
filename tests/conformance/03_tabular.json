@@ -1,0 +1,32 @@
+{
+  "suite": "XBuff v2 Conformance Test Suite - Tabular Batching",
+  "version": "2.0",
+  "test_cases": [
+    {
+      "name": "Uniform Tabular Customers Recordset",
+      "category": "tabular",
+      "json": [
+        { "id": 1, "name": "Budi", "role": "admin", "active": true },
+        { "id": 2, "name": "Siti", "role": "member", "active": true },
+        { "id": 3, "name": "Joko", "role": "guest", "active": false }
+      ],
+      "description": "Standard uniform table where keys (id, name, role, active) are declared once and rows are vectorized"
+    },
+    {
+      "name": "Tabular Array with Nulls",
+      "category": "tabular",
+      "json": [
+        { "code": "ID", "dial": "+62", "capital": "Jakarta" },
+        { "code": "US", "dial": "+1", "capital": "Washington" },
+        { "code": "AQ", "dial": null, "capital": null }
+      ],
+      "description": "Uniform tabular rows with null values in specific columns"
+    },
+    {
+      "name": "Empty Tabular Recordset",
+      "category": "tabular",
+      "json": [],
+      "description": "Zero row tabular representation"
+    }
+  ]
+}

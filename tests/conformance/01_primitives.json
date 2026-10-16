@@ -1,0 +1,96 @@
+{
+  "suite": "XBuff v2 Conformance Test Suite - Primitives",
+  "version": "2.0",
+  "test_cases": [
+    {
+      "name": "Null Value",
+      "category": "primitive",
+      "json": null,
+      "description": "Encoding of a null literal"
+    },
+    {
+      "name": "Boolean True",
+      "category": "primitive",
+      "json": true,
+      "description": "Encoding of boolean true"
+    },
+    {
+      "name": "Boolean False",
+      "category": "primitive",
+      "json": false,
+      "description": "Encoding of boolean false"
+    },
+    {
+      "name": "FixInt Zero",
+      "category": "primitive",
+      "json": 0,
+      "description": "Positive fixint boundary 0 (encoded in tag 0x00)"
+    },
+    {
+      "name": "FixInt Positive Upper Bound",
+      "category": "primitive",
+      "json": 127,
+      "description": "Positive fixint boundary 127 (encoded in tag 0x7F)"
+    },
+    {
+      "name": "Negative FixInt -1",
+      "category": "primitive",
+      "json": -1,
+      "description": "Negative fixint -1 (encoded in tag 0xFF)"
+    },
+    {
+      "name": "Negative FixInt -32 Lower Bound",
+      "category": "primitive",
+      "json": -32,
+      "description": "Negative fixint -32 (encoded in tag 0xE0)"
+    },
+    {
+      "name": "Int8 Out of FixInt Range",
+      "category": "primitive",
+      "json": -100,
+      "description": "Signed 8-bit integer below -32"
+    },
+    {
+      "name": "UInt8 Out of FixInt Range",
+      "category": "primitive",
+      "json": 200,
+      "description": "Unsigned 8-bit integer above 127"
+    },
+    {
+      "name": "Int32 Standard",
+      "category": "primitive",
+      "json": 100000,
+      "description": "Standard 32-bit signed integer"
+    },
+    {
+      "name": "Int64 Large Integer",
+      "category": "primitive",
+      "json": 9007199254740991,
+      "description": "Large 64-bit integer (JavaScript Number.MAX_SAFE_INTEGER)"
+    },
+    {
+      "name": "Float64 Precision",
+      "category": "primitive",
+      "json": 3.141592653589793,
+      "description": "IEEE 754 double precision float (pi)"
+    },
+    {
+      "name": "Empty String",
+      "category": "primitive",
+      "json": "",
+      "description": "Zero-length UTF-8 string (encoded as 0x80)"
+    },
+    {
+      "name": "Short String (FixStr)",
+      "category": "primitive",
+      "json": "Hello XBuff",
+      "description": "11-character string within FixStr range (0x8B)"
+    },
+    {
+      "name": "Unicode & Emoji String",
+      "category": "primitive",
+      "json": "Halo Dunia! 🚀 🇮🇩",
+      "description": "UTF-8 multi-byte characters and 4-byte surrogate emojis"
+    }
+  ]
+}
